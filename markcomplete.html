@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mark Activity</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    text-align:center;
+}
+
+.header{
+    background:#111;
+    color:white;
+    padding:15px;
+}
+
+.container{
+    width:80%;
+    margin:30px auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:15px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    text-align:left;
+}
+
+button{
+    padding:8px 14px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.complete{
+    background:#28a745;
+    color:white;
+}
+
+.nav{
+    background:#333;
+    color:white;
+    margin:10px;
+}
+
+.status{
+    font-weight:bold;
+}
+
+.message{
+    color:green;
+    font-weight:bold;
+}
+</style>
+
+<script>
+
+const activities = [
+{ id:1, name:"Complete Online Course Module" },
+{ id:2, name:"Practice Coding Problems" },
+{ id:3, name:"Attend Workshop" },
+{ id:4, name:"Build Mini Project" },
+{ id:5, name:"Read Technical Article" },
+{ id:6, name:"Revision" }
+];
+
+function loadActivities(){
+    let saved = JSON.parse(localStorage.getItem("progress")) || {};
+    let container = document.getElementById("list");
+    container.innerHTML="";
+
+    activities.forEach(a=>{
+        let done = saved[a.id] ? "Completed" : "Pending";
+
+        let card = `
+        <div class="card">
+        <h3>${a.name}</h3>
+        <p class="status">Status: ${done}</p>
+        <button class="complete" onclick="markDone(${a.id})">
+        Mark as Completed
+        </button>
+        </div>
+        `;
+        container.innerHTML += card;
+    });
+}
+
+function markDone(id){
+    let saved = JSON.parse(localStorage.getItem("progress")) || {};
+    saved[id] = true;
+    localStorage.setItem("progress", JSON.stringify(saved));
+
+    document.getElementById("msg").innerText =
+    "Activity marked as completed successfully!";
+    
+    loadActivities();
+}
+
+window.onload = loadActivities;
+
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+<h2>Mark Activity</h2>
+</div>
+
+<div class="container">
+
+<p id="msg" class="message"></p>
+
+<div id="list"></div>
+
+<button class="nav" onclick="location.href='activity.html'">
+⬅ Back to Activities
+</button>
+
+<button class="nav" onclick="location.href='home.html'">
+Home
+</button>
+
+</div>
+
+</body>
+</html>

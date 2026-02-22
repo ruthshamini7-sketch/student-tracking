@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Activities</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background: linear-gradient(135deg,#0f2027,#2c5364);
+    color:white;
+    text-align:center;
+}
+
+.header{
+    background:#111;
+    padding:15px;
+}
+
+.container{
+    width:85%;
+    margin:30px auto;
+}
+
+.card{
+    background:white;
+    color:black;
+    padding:20px;
+    margin:15px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.3);
+    text-align:left;
+}
+
+button{
+    padding:8px 14px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.complete{
+    background:#28a745;
+    color:white;
+}
+
+.undo{
+    background:#dc3545;
+    color:white;
+}
+
+.progress-box{
+    background:white;
+    color:black;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.progress-bar{
+    height:10px;
+    background:#ddd;
+    border-radius:6px;
+    overflow:hidden;
+}
+
+.fill{
+    height:10px;
+    background:#4caf50;
+    width:0%;
+    transition:0.5s;
+}
+</style>
+
+<script>
+
+const activities = [
+{ id:1, name:"Complete Online Course Module", category:"Learning", deadline:"5 Days" },
+{ id:2, name:"Practice Coding Problems", category:"Coding", deadline:"3 Days" },
+{ id:3, name:"Attend Workshop", category:"Event", deadline:"7 Days" },
+{ id:4, name:"Build Mini Project", category:"Project", deadline:"10 Days" },
+{ id:5, name:"Read Technical Article", category:"Learning", deadline:"2 Days" },
+{ id:6, name:"Revision", category:"Study", deadline:"4 Days" }
+];
+
+function loadActivities(){
+    let saved = JSON.parse(localStorage.getItem("progress")) || {};
+    let list = document.getElementById("list");
+    list.innerHTML="";
+
+    let completed = 0;
+
+    activities.forEach(a=>{
+        let done = saved[a.id] ? true : false;
+        if(done) completed++;
+
+        let btn = done ?
+        `<button class="undo" onclick="toggle(${a.id})">Mark as Pending</button>`
+        :
+        `<button class="complete" onclick="toggle(${a.id})">Mark as Completed</button>`;
+
+        let status = done ? "Completed ✅" : "Pending ⏳";
+
+        list.innerHTML += `
+        <div class="card">
+        <h3>${a.name}</h3>
+        <p><b>Category:</b> ${a.category}</p>
+        <p><b>Deadline:</b> ${a.deadline}</p>
+        <p><b>Status:</b> ${status}</p>
+        ${btn}
+        </div>
+        `;
+    });
+
+    document.getElementById("progress").innerText =
+    "Progress: " + completed + " / 6 Activities Completed";
+
+    let percent = (completed/6)*100;
+    document.getElementById("fill").style.width = percent + "%";
+}
+
+function toggle(id){
+    let saved = JSON.parse(localStorage.getItem("progress")) || {};
+
+    if(saved[id]){
+        delete saved[id];   // remove completion
+    } else {
+        saved[id] = true;   // mark completed
+    }
+
+    localStorage.setItem("progress", JSON.stringify(saved));
+    loadActivities();
+}
+
+window.onload = loadActivities;
+
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+<h2>Student Activity Tracker</h2>
+</div>
+
+<div class="container">
+
+<div class="progress-box">
+<p id="progress">Progress: 0 / 6 Activities Completed</p>
+
+<div class="progress-bar">
+<div id="fill" class="fill"></div>
+</div>
+</div>
+
+<div id="list"></div>
+
+</div>
+</div>
+
+<button class="nav" onclick="location.href='home.html'">
+⬅ Back to home
+</button>
+
+<button class="nav" onclick="location.href='progress.html'">
+Next
+</button>
+
+</div>
+
+
+</body>
+</html>

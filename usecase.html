@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Use Case and Assumptions</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background: linear-gradient(135deg,#36d1dc,#5b86e5);
+    text-align:center;
+}
+
+.header{
+    background:#111;
+    color:white;
+    padding:15px;
+}
+
+.container{
+    background:white;
+    width:80%;
+    margin:40px auto;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.2);
+    text-align:left;
+}
+
+h2{
+    text-align:center;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:6px;
+    margin:10px;
+    cursor:pointer;
+}
+
+.back-btn{
+    background:#333;
+    color:white;
+}
+
+.next-btn{
+    background:#007bff;
+    color:white;
+}
+
+ul{
+    line-height:1.8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h2>Student Activity Tracker</h2>
+</div>
+
+<div class="container">
+
+<h2>Use Case and Assumptions</h2>
+
+<p>
+The Student Activity Tracker Web Application is designed to help students
+organize and monitor their learning activities easily. Many beginner developers
+find it difficult to build complete applications because backend integration
+and database management can be complex. This project focuses only on the
+front-end part to make learning easier.
+</p>
+
+<h3>Use Case</h3>
+<ul>
+<li>A student opens the web application.</li>
+<li>The student views the list of predefined learning activities.</li>
+<li>The student tracks progress while completing tasks.</li>
+<li>The student marks activities as completed.</li>
+<li>The application shows progress summary.</li>
+<li>The data is saved locally using Local Storage.</li>
+</ul>
+
+<h3>Assumptions</h3>
+<ul>
+<li>This application works without a backend server.</li>
+<li>All activities are stored in a static JSON or local data.</li>
+<li>Users access the application through a web browser.</li>
+<li>Progress is stored in Local Storage.</li>
+<li>The interface is simple and beginner-friendly.</li>
+<li>The application is responsive and works on mobile and desktop.</li>
+</ul>
+
+<div style="text-align:center;margin-top:30px;">
+
+<button class="back-btn" onclick="location.href='details.html'">
+⬅ Back
+</button>
+
+<button class="next-btn" onclick="location.href='activity1.html'">
+Next ➜
+</button>
+
+</div>
+
+</div>
+
+</body>
+</html>

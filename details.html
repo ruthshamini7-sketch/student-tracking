@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Details</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    margin:0;
+    text-align:center;
+}
+
+.header{
+    background:#111;
+    color:white;
+    padding:15px;
+}
+
+.container{
+    background:white;
+    width:450px;
+    margin:40px auto;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.2);
+}
+
+input{
+    width:92%;
+    padding:10px;
+    margin:8px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:6px;
+    margin:10px;
+    cursor:pointer;
+}
+
+.submit-btn{
+    background:#28a745;
+    color:white;
+}
+
+.nav-btn{
+    background:#333;
+    color:white;
+}
+
+.next-btn{
+    background:#007bff;
+    color:white;
+}
+
+.success{
+    color:green;
+    font-weight:bold;
+    display:none;
+}
+</style>
+
+<script>
+function submitForm(event){
+    event.preventDefault();
+    document.getElementById("msg").style.display="block";
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+<h2>Student Activity Tracker</h2>
+</div>
+
+<div class="container">
+
+<h3>Student Details</h3>
+
+<form onsubmit="submitForm(event)">
+
+<input type="text" placeholder="Student Name" required>
+<input type="text" placeholder="Year" required>
+<input type="text" placeholder="College Code" required>
+<input type="text" placeholder="College Name" required>
+<input type="text" placeholder="Department" required>
+<input type="text" placeholder="Semester" required>
+<input type="text" placeholder="Roll Number" required>
+<input type="text" placeholder="Enum ID" required>
+<input type="date" required>
+
+<br>
+
+<button class="submit-btn">Submit</button>
+
+</form>
+
+<p id="msg" class="success">
+Thank you for giving student details.
+</p>
+
+<br>
+
+<button class="nav-btn" onclick="location.href='home.html'">
+⬅ Back to Home
+</button>
+
+<button class="next-btn" onclick="location.href='usecase.html'">
+Next ➜
+</button>
+
+</div>
+
+</body>
+</html>
